@@ -1,0 +1,90 @@
+Windows系统 + 接入飞书
+第一步：安装 Node.js
+进入官网：
+https://nodejs.org/zh-cn/download，下载 Windows 安装程序。
+安装步骤：
+1. 打开安装包
+2. 勾选同意协议
+3. 一路点击 Next
+4. 点击 Install
+5. 完成后点击 Finish
+Node.js 安装完成。
+
+第二步：安装 Git
+进入官网：
+https://git-scm.com/install/windows，下载对应版本，例如“Git for Windows/x64 Setup”。
+安装步骤：
+1. 打开安装包
+2. 一路点击 Next
+3. 点击 Install
+4. 安装完成后，可以取消勾选 View Release Note
+5. 点击 Finish
+Git 安装完成。
+
+第三步：安装 OpenClaw
+在系统中搜索 PowerShell，选择以管理员身份运行。
+先输入命令：
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+如果出现询问输入 Y 确认。
+然后执行安装命令：
+iwr -useb https://openclaw.ai/install.ps1 | iex
+等待安装完成。
+如果看到 OpenClaw 的欢迎信息，说明安装成功。
+
+第四步：初始化 OpenClaw
+安装完成后会进入初始化配置。
+风险提示：Yes
+模式：QuickStart
+模型服务商：任选（如 OpenAI / Anthropic）
+通讯渠道：Skip for now
+Skills：Skip for now
+API Key：没有可以先选 No
+Hook：Skip for now
+最后选择：Web UI 启动
+如果出现聊天界面，说明配置成功。
+
+第五步：创建飞书机器人
+进入飞书开放平台：
+https://open.feishu.cn
+操作流程：
+1. 登录账号
+2. 创建企业自建应用
+3. 添加机器人能力
+4. 在权限管理中搜索 im: 并开通消息相关权限
+5. 创建版本并发布
+机器人创建完成。
+
+第六步：连接 OpenClaw 和飞书
+回到 PowerShell，输入：
+openclaw config
+配置流程：
+1. 选择 local
+2. 选择 Channels
+3. 选择 Configure/link
+4. 选择 Feishu
+5. 通过 npm 安装插件
+6. 输入飞书 App Secret
+7. 输入飞书 App ID
+8. 通讯方式选择 WebSocket
+9. 域名选择 feishu.cn
+10. 群聊权限选择 Open
+11. 选择 Finished
+完成后运行：
+openclaw gateway
+
+第七步：飞书事件配置
+在飞书开发者后台的机器人应用：
+进入事件与回调
+订阅方式选择：长连接
+添加事件：接收消息
+然后在权限管理中新增权限：获取通讯录基本信息
+最后创建新版本并发布。
+
+第八步：测试机器人
+打开飞书 App。
+在消息列表中找到刚创建的应用，发送一条消息。
+如果 OpenClaw 能正常回复，说明配置成功。
+现在你可以：
+在私聊中与机器人对话
+在群聊中 @机器人
+让它执行自动化任务
